@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.tg_booking_notify() FROM PUBLIC, anon, authenticated;

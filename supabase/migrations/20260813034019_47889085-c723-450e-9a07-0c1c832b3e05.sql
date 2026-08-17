@@ -1,0 +1,1 @@
+CREATE POLICY "profiles_admin_read" ON public.profiles FOR SELECT TO authenticated USING (public.is_admin(auth.uid()) OR public.has_role(auth.uid(), 'auditor'));

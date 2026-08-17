@@ -1,0 +1,157 @@
+{
+  "version": 1,
+  "sdk_version": "0.26.1",
+  "path": "/mcp",
+  "auth": {
+    "type": "oauth",
+    "issuer": "https://tjdikezsluxljwnvpdzo.supabase.co/auth/v1",
+    "accepted_audiences": [
+      "authenticated"
+    ]
+  },
+  "mcp": {
+    "server": {
+      "name": "nyeri-home-finder",
+      "version": "0.1.0",
+      "title": "Nyeri Home Finder"
+    },
+    "tools": [
+      {
+        "name": "list_estates",
+        "title": "List estates",
+        "description": "List the active Nyeri County estates that listings are organised by.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "search_properties",
+        "title": "Search properties",
+        "description": "Search verified, available rental listings in Nyeri County by estate, house type, bedrooms and monthly rent range (KES).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "estate": {
+              "description": "Estate name or slug, e.g. 'Kingongo' or 'ruringu'.",
+              "type": "string"
+            },
+            "house_type": {
+              "description": "House type key, e.g. bedsitter, single_room, studio, one_bedroom, two_bedroom.",
+              "type": "string"
+            },
+            "min_rent_kes": {
+              "description": "Minimum monthly rent in KES.",
+              "type": "number"
+            },
+            "max_rent_kes": {
+              "description": "Maximum monthly rent in KES.",
+              "type": "number"
+            },
+            "min_bedrooms": {
+              "description": "Minimum number of bedrooms.",
+              "type": "number"
+            },
+            "limit": {
+              "description": "Maximum results to return (default 20, max 50).",
+              "type": "number"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_property",
+        "title": "Get property details",
+        "description": "Fetch full details for one listing by its id (UUID) or its house code, e.g. NYE-RURINGU-4821.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "id": {
+              "description": "Property UUID.",
+              "type": "string"
+            },
+            "house_code": {
+              "description": "Public house code, e.g. NYE-RURINGU-4821.",
+              "type": "string"
+            }
+          }
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "request_viewing",
+        "title": "Request a viewing",
+        "description": "Create a viewing request for a listing on behalf of the signed-in user. Requires the property id and a contact phone number.",
+        "annotations": {
+          "readOnlyHint": false,
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {
+            "property_id": {
+              "type": "string",
+              "description": "Property UUID to request a viewing for."
+            },
+            "contact_phone": {
+              "type": "string",
+              "description": "Kenyan phone number the landlord can reach, e.g. 0712345678."
+            },
+            "message": {
+              "description": "Optional note for the landlord.",
+              "type": "string"
+            },
+            "scheduled_at": {
+              "description": "Optional preferred date/time as an ISO 8601 timestamp.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "property_id",
+            "contact_phone"
+          ]
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "list_my_bookings",
+        "title": "List my viewing requests",
+        "description": "List the signed-in user's own viewing/booking requests with status and the linked listing.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}
